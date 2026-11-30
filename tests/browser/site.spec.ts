@@ -39,6 +39,7 @@ for (const width of [390, 1440]) {
         expect(response?.status()).toBe(200);
         await page.evaluate(() => document.fonts.ready);
         await expect(page.locator('h1')).toHaveCount(1);
+        await expect(page.locator('main .eyebrow')).toHaveCount(0);
         await expect(page.locator('main')).toHaveCount(1);
         expect(
           await page.evaluate(
@@ -75,15 +76,15 @@ test('Kifaru leads the homepage and visitors can reach the four services and con
   page,
 }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Kifaru, your AI red teammate | Bastco');
+  await expect(page).toHaveTitle('Kifaru: AI for red teams | Bastco');
   await expect(
-    page.getByRole('heading', { level: 1, name: /Kifaru, your\s*AI red teammate\./ }),
+    page.getByRole('heading', { level: 1, name: 'Kifaru: AI for red teams' }),
   ).toBeVisible();
   const hero = page.locator('.showcase-hero');
   await hero.getByRole('link', { name: 'Try the demo' }).click();
   await expect(page).toHaveURL(/#kifaru$/);
   await expect(page.locator('#kifaru')).toBeInViewport();
-  await hero.getByRole('link', { name: 'Explore Kifaru' }).click();
+  await hero.getByRole('link', { name: 'About Kifaru' }).click();
   await expect(page).toHaveURL(/\/kifaru\/$/);
 
   await page.goto('/');
@@ -98,7 +99,7 @@ test('Kifaru leads the homepage and visitors can reach the four services and con
     'Automated scanning',
     'Continuous threat exposure management (CTEM)',
   ]);
-  await services.getByRole('link', { name: 'Discuss your scope' }).click();
+  await services.getByRole('link', { name: 'Talk about your project' }).click();
   await expect(page).toHaveURL(/#contact$/);
   await expect(page.locator('#contact')).toBeInViewport();
 });
@@ -119,9 +120,9 @@ test('the sample workbench links the conversation, evidence and handoff without 
     await task.press('ArrowRight');
     await expect(demo.getByRole('radio', { name: 'Finding' })).toBeChecked();
     await expect(demo.getByText('14 days configured')).toBeVisible();
-    await expect(demo.getByText('Task conversation', { exact: true })).toBeHidden();
+    await expect(demo.getByText('Operator', { exact: true })).toBeHidden();
     await demo.getByRole('radio', { name: 'Report' }).check();
-    await expect(demo.getByText('Reviewer handoff')).toBeVisible();
+    await expect(demo.getByText('Next steps')).toBeVisible();
     expect(requests).toEqual([]);
   } finally {
     await context.close();
@@ -158,7 +159,7 @@ test('mobile menu opens by keyboard, closes with Escape, and follows links', asy
     .click();
   await expect(page).toHaveURL(/\/kifaru\/?$/);
   await expect(
-    page.getByRole('heading', { level: 1, name: /Kifaru, your\s*AI red teammate\./ }),
+    page.getByRole('heading', { level: 1, name: 'Kifaru: AI for red teams' }),
   ).toBeVisible();
 });
 
@@ -181,7 +182,7 @@ for (const route of ['/', '/kifaru']) {
     await button.click();
     await expect(page.locator('iframe')).toHaveAttribute(
       'title',
-      'Book a 15-minute introduction with Bastco on Cal.com',
+      'Book a 15-minute call with Bastco on Cal.com',
     );
     await expect(page.locator('iframe')).toHaveAttribute(
       'referrerpolicy',
@@ -210,7 +211,7 @@ test('navigation and booking links work without JavaScript', async ({
       .getByRole('link', { name: 'Kifaru', exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Open Cal.com', exact: false }),
+    page.getByRole('link', { name: 'Book on Cal.com' }),
   ).toHaveAttribute('href', 'https://cal.com/bastco/15min');
   await expect(page.locator('iframe')).toHaveCount(0);
   await context.close();
@@ -281,7 +282,7 @@ test('Workers serves security headers, immutable assets, and a true 404', async 
   );
   const missing = await request.get('/this-page-does-not-exist');
   expect(missing.status()).toBe(404);
-  expect(await missing.text()).toContain('Let’s get you');
+  expect(await missing.text()).toContain('Page not found</h1>');
   expect(missing.headers()['x-content-type-options']).toBe('nosniff');
   const calendar = await request.get('/kifaru', { maxRedirects: 0 });
   expect(calendar.status()).toBe(307);
@@ -298,36 +299,21 @@ test('the product page opens on evidence and links to setup and limits', async (
   );
   await page.getByRole('link', { name: 'Operating limits' }).click();
   await expect(page).toHaveURL(/#boundaries$/);
-  await page.getByText('Operator checklist').click();
-  await expect(page.getByText('Agree on scope and use a trusted workspace.')).toBeVisible();
+  await page.getByText('Before an assessment', { exact: true }).click();
+  await expect(page.getByText('Agree on the scope and use a trusted workspace.')).toBeVisible();
 });
 
-test('proposed pricing shows annual totals and remains explicitly non-purchasable', async ({
-  page,
-}) => {
+test('the product page links to booking without publishing pricing', async ({ page }) => {
   await page.goto('/kifaru/');
-  const pricing = page.locator('[data-pricing]');
-  await expect(pricing).toContainText('not a live offer');
-  const prices = pricing.locator('[data-monthly]');
-  await expect(prices).toHaveText(['$0', '$19', '$79']);
-  await pricing.getByRole('button', { name: /Yearly/ }).click();
-  await expect(prices).toHaveText(['$0', '$190', '$790']);
-  await expect(pricing.locator('[data-price-period]')).toHaveText([
-    '/year',
-    '/year',
-    '/year',
-  ]);
-  await pricing.getByRole('button', { name: 'Monthly', exact: true }).click();
-  await expect(prices).toHaveText(['$0', '$19', '$79']);
-  await expect(
-    pricing.getByRole('link', { name: /Contact Bastco/ }),
-  ).toHaveAttribute('href', '#demo');
-  await expect(pricing).toContainText(
-    'No purchase or subscription is created here',
-  );
+  await expect(page.locator('#pricing, a[href$="#pricing"]')).toHaveCount(0);
+  await expect(page.getByRole('main')).not.toContainText(/\bpricing\b|\$\s*\d/i);
+  await page.getByRole('navigation', { name: 'On this page' })
+    .getByRole('link', { name: 'Talk to Bastco' }).click();
+  await expect(page).toHaveURL(/#demo$/);
+  await expect(page.getByRole('heading', { name: 'Book a 15-minute call' })).toBeInViewport();
 });
 
-test('workflow and proposed pricing remain readable without JavaScript', async ({
+test('the workbench, installation guide, and booking link work without JavaScript', async ({
   browser,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
@@ -336,13 +322,10 @@ test('workflow and proposed pricing remain readable without JavaScript', async (
     await page.goto('http://127.0.0.1:4322/kifaru/');
     const workbench = page.locator('#workflow');
     await workbench.getByRole('radio', { name: 'Finding' }).press('ArrowRight');
-    await expect(workbench.getByText('Reviewer handoff')).toBeVisible();
-    await expect(page.locator('.billing-toggle')).toBeHidden();
-    await expect(page.locator('[data-monthly]')).toHaveText([
-      '$0',
-      '$19',
-      '$79',
-    ]);
+    await expect(workbench.getByText('Next steps')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Book on Cal.com' })).toHaveAttribute(
+      'href', 'https://cal.com/bastco/15min',
+    );
     await expect(
       page.getByRole('link', { name: 'Installation guide' }),
     ).toBeVisible();
@@ -357,11 +340,11 @@ test('capabilities links connect disciplines, Kifaru, and the contact section', 
   await page.goto('/portfolio/');
   await expect(page.locator('body')).toHaveClass('visual');
   await expect(page.locator('.services-grid .service-card')).toHaveCount(4);
-  await page.getByRole('link', { name: /Discuss your scope/ }).click();
+  await page.getByRole('link', { name: 'Talk about your project' }).click();
   await expect(page).toHaveURL(/#contact$/);
   await expect(page.locator('#contact')).toBeInViewport();
   await expect(
-    page.getByRole('link', { name: 'Explore Kifaru', exact: false }),
+    page.getByRole('link', { name: 'About Kifaru', exact: true }),
   ).toHaveAttribute('href', '/kifaru');
 });
 
@@ -378,7 +361,7 @@ test('journal cards open readable articles with authorship and a route back', as
   await expect(page.locator('.reading-byline')).toContainText('By ');
   await expect(page.locator('.reading-body')).toBeVisible();
   await expect(page.locator('.site-footer')).toBeAttached();
-  await page.getByRole('link', { name: '← All research & notes' }).click();
+  await page.locator('.reading-header').getByRole('link', { name: '← All articles' }).click();
   await expect(page).toHaveURL(/\/blog\/$/);
 });
 

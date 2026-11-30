@@ -35,7 +35,7 @@ const updated = updatedDate ? new Date(updatedDate) : undefined;
 <Layout visual title={`${title} · Bastco Research`} description={description}>
   <article class="reading-page">
     <header class="site-container reading-header">
-      <a class="text-link" href="/blog/">← All research &amp; notes</a><div
+      <a class="text-link" href="/blog/">← All articles</a><div
         class="article-meta"
       >
         <time datetime={published.toISOString()}>{formatDate(published)}</time>{
@@ -80,12 +80,12 @@ const updated = updatedDate ? new Date(updatedDate) : undefined;
     <div class="site-container">
       <div class="bs-article reading-body"><slot /></div><nav
         class="reading-end"
-        aria-label="Continue exploring"
+        aria-label="Related links"
       >
-        <a class="button" href="/blog/">← More research &amp; notes</a><a
+        <a class="button" href="/blog/">← All articles</a><a
           class="text-link"
           href="/portfolio"
-          >Explore Bastco’s capabilities <span aria-hidden="true">↗</span></a>
+          >Bastco engineering services <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </article>

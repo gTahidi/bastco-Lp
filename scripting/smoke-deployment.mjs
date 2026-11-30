@@ -43,7 +43,7 @@ assert.ok(!home.headers.get('cache-control')?.includes('immutable'));
 assert.ok(home.headers.get('cache-control')?.includes('no-transform'));
 const html = await home.text();
 assert.match(html, /<link rel="canonical" href="https:\/\/bastco\.org\/"/);
-assert.match(html, /<title>Kifaru, your AI red teammate \| Bastco<\/title>/);
+assert.match(html, /<title>Kifaru: AI for red teams \| Bastco<\/title>/);
 assert.doesNotMatch(html, /<astro-island\b|<iframe\b/);
 if (base.hostname.endsWith('.workers.dev')) {
   assert.equal(home.headers.get('x-robots-tag'), 'noindex');
@@ -73,7 +73,7 @@ assert.equal(
 const missing = await get('/this-page-does-not-exist');
 assert.equal(missing.status, 404);
 checkHeaders(missing);
-assert.match(await missing.text(), /Let’s get you/);
+assert.match(await missing.text(), /Page not found<\/h1>/);
 
 const cleanPath = await get('/kifaru', { redirect: 'manual' });
 assert.equal(cleanPath.status, 307);

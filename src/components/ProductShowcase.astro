@@ -14,7 +14,6 @@ const { id, initialView } = Astro.props;
   <div class="case">
     <p class="overline">Sample workspace <span>/</span> Task 014</p>
     <h2 id="demo-title">Sign-in audit review</h2>
-    <p>Inspect a sample task, its finding, and the report draft.</p>
   </div>
   <fieldset class="switcher">
     <legend class="sr-only">Workbench view</legend>
@@ -25,7 +24,6 @@ const { id, initialView } = Astro.props;
 
   <div class="surface">
     <section class="pane task" aria-label="Task conversation">
-      <p class="overline">Task conversation</p>
       <div class="prompt">
         <strong>Operator</strong>
         <p>Our staging policy calls for 30 days of sign-in history. Does the configuration match?</p>
@@ -59,7 +57,7 @@ const { id, initialView } = Astro.props;
       <h3>Staging sign-in review</h3>
       <p>The configuration doesn’t meet the retention policy. We haven’t verified the age of the oldest stored event.</p>
       <div class="handoff">
-        <strong>Reviewer handoff</strong>
+        <strong>Next steps</strong>
         <p>Ask the staging owner to confirm how long events are kept. Recheck the setting after the owner updates it.</p>
       </div>
     </section>
@@ -89,7 +87,6 @@ const { id, initialView } = Astro.props;
   .overline { font-size: .68rem; letter-spacing: .11em; text-transform: uppercase; font-weight: 600; }
   .case .overline { color: #bbcec5; }
   .case h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -.045em; margin: .3rem 0; }
-  .case > p:last-child { margin: 0; font-size: .88rem; color: #d5dedb; }
   .switcher { border: 0; display: flex; gap: .3rem; margin: 1rem 0 0; }
   .switcher label { position: relative; cursor: pointer; min-height: 2.65rem; padding: .65rem 1rem; border-radius: .65rem .65rem 0 0; font-size: .85rem; font-weight: 600; color: #d7e0db; }
   .switcher input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }

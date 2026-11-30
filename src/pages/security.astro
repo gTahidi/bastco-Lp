@@ -3,25 +3,22 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout
-  title="Security & responsible use — Bastco"
-  description="How to approach authorized assessments, Kifaru’s operating boundaries, and sensitive security information when contacting Bastco."
+  title="Security and responsible use | Bastco"
+  description="Bastco’s rules for authorized assessments, Kifaru’s local permissions, and how to share sensitive information."
 >
   <div class="site-container">
     <article class="prose-page">
-      <p class="eyebrow">Security &amp; responsible use</p><h1>
-        Trust starts with<br />clear boundaries.
-      </h1>
+      <h1>Security and responsible use</h1>
       <p>
-        Security tools and services need an agreed scope, careful handling of
-        evidence, and human review. This page explains operating expectations,
-        not a certification or a guarantee of security.
+        Agree on the scope before testing. Handle evidence carefully and have a
+        person check the findings. These rules do not certify or guarantee security.
       </p>
       <h2>Authorized assessments only</h2><p>
         Before an assessment, agree on the authorized targets, permitted
         activities, exclusions, and handling of findings. Do not use Bastco’s
         tools against systems you do not have permission to assess.
       </p>
-      <h2>Kifaru’s execution boundary</h2><p>
+      <h2>Kifaru’s local tool permissions</h2><p>
         Kifaru is a Bastco security assessment agent that runs tools on the
         local host. A target selection, working directory, action permission, or
         Python environment is <strong
@@ -36,8 +33,8 @@ import Layout from '../layouts/Layout.astro';
         </li><li>
           Model-generated findings need independent review and reproduction.
         </li><li>
-          Headless usage budgets react to reported consumption. They are not
-          guaranteed provider-side spending caps.
+          In headless mode, usage budgets rely on reported usage. They do not
+          guarantee a cap on what your provider can charge.
         </li><li>
           Review model-provider settings and data-handling requirements before
           supplying sensitive assessment context.
@@ -61,10 +58,10 @@ import Layout from '../layouts/Layout.astro';
         Publicly available information is not permission to test production systems.
       </p>
       <h2>This website</h2><p>
-        The public site is statically generated. The scheduling calendar is
-        optional and loaded only after you activate it. See <a href="/privacy"
+        The public site uses static pages. It loads the optional booking calendar
+        only when you select “Show calendar”. See <a href="/privacy"
           >website privacy</a
-        > for the distinction between this site and third-party scheduling.
+        > for details about this site and Cal.com.
       </p>
     </article>
   </div>

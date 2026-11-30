@@ -31,8 +31,8 @@ const steps = [
     text: 'We set the objectives, authorized assets, and limits with your team.',
   },
   {
-    title: 'Fit the tools to the job',
-    text: 'We agree on what to automate and which actions need a person’s approval.',
+    title: 'Choose what to automate',
+    text: 'We decide with your team which actions need approval before they run.',
   },
   {
     title: 'Review the evidence',
@@ -40,15 +40,15 @@ const steps = [
   },
   {
     title: 'Verify the fixes',
-    text: 'We retest agreed fixes and identify what still needs follow-up.',
+    text: 'We retest the fixes and flag any issues that remain.',
   },
 ];
 ---
 
 <Layout
   visual
-  title="Kifaru, your AI red teammate | Bastco"
-  description="Meet Kifaru, your AI red teammate for authorized assessments. Explore Bastco’s red and blue team harnesses, automated scanning, and exposure management services."
+  title="Kifaru: AI for red teams | Bastco"
+  description="Kifaru helps red teams with authorized assessments. Bastco also builds AI tools for red and blue teams and helps with scanning and exposure management."
 >
   <HeroSection />
   <section
@@ -57,19 +57,15 @@ const steps = [
     aria-labelledby="services-heading"
   >
     <div class="section-heading">
-      <div>
-        <p class="eyebrow">Bastco services</p>
-        <h2 id="services-heading">Security testing and exposure management</h2>
-      </div>
+      <h2 id="services-heading">Security testing and exposure management</h2>
       <p>
-        Bring us a control you need to test, an alert you can’t explain, or a
-        backlog of scan findings. We’ll work with your team to scope the job.
+        We’ll help your team scope the work, whether you need to test a control,
+        investigate an alert, or review a backlog of scan findings.
       </p>
     </div>
     <div class="services-grid">
-      {offerings.map((offering, index) => (
+      {offerings.map((offering) => (
         <article class="service-card">
-          <div class="card-number" aria-hidden="true"><span>0{index + 1}</span></div>
           <h3>{offering.title}</h3>
           <p>{offering.text}</p>
         </article>
@@ -77,23 +73,18 @@ const steps = [
     </div>
     <div class="actions mt-8">
       <a class="button button-primary" href="#contact"
-        >Discuss your scope <span aria-hidden="true">→</span></a
+        >Talk about your project <span aria-hidden="true">→</span></a
       >
       <a class="text-link" href="/portfolio"
-        >See our engineering capabilities <span aria-hidden="true">→</span></a
+        >Engineering services <span aria-hidden="true">→</span></a
       >
     </div>
   </section>
   <section class="section section-rule">
     <div class="site-container">
       <div class="section-heading">
-        <div>
-          <p class="eyebrow">How we work</p>
-          <h2>From scope to retest</h2>
-        </div>
-        <p>
-          We agree on what success looks like before work starts.
-        </p>
+        <h2>How we run an assessment</h2>
+        <p>We agree with your team on what the assessment needs to show.</p>
       </div>
       <div class="process-grid">
         {
@@ -112,5 +103,5 @@ const steps = [
   </section>
   <OpenSourceSection repos={opensource} />
   <AboutSection />
-  <ContactSection description="Tell us what you need to test, monitor, or fix. We can discuss a scoped engagement or show you how Kifaru works." />
+  <ContactSection description="We can help plan your next assessment or show you how Kifaru works." />
 </Layout>

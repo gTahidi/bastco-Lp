@@ -1,20 +1,20 @@
 [
   {
-    "title": "Enterprise Software Development",
+    "title": "Enterprise software development",
     "slug": "enterprise-software",
     "icon": "code",
-    "description": "Build resilient enterprise platforms with ATS, payroll, and ERP workflows tailored on Frappe/ERPNext.",
+    "description": "We build enterprise platforms on Frappe and ERPNext, with applicant tracking, payroll, and ERP workflows tailored to your team.",
     "highlights": [
-      "Applicant tracking and onboarding pipelines",
+      "Applicant tracking and onboarding",
       "Payroll, time and benefits automation",
-      "Custom modules layered on ERPNext & Frappe"
+      "Custom modules for ERPNext and Frappe"
     ]
   },
   {
-    "title": "Cybersecurity Consulting",
+    "title": "Cybersecurity consulting",
     "slug": "cybersecurity-consulting",
     "icon": "shield",
-    "description": "Penetration testing, SIEM deployment, and compliance programs engineered for regulated teams.",
+    "description": "We help regulated teams test their security, deploy SIEM, and run compliance programs.",
     "highlights": [
       "Offensive testing & purple-team simulations",
       "SIEM & XDR design with runbooks",
@@ -22,24 +22,24 @@
     ]
   },
   {
-    "title": "Infrastructure Automation & Security",
+    "title": "Infrastructure automation and security",
     "slug": "infrastructure-automation",
     "icon": "cloud",
-    "description": "Operate secure, observable cloud estates with DevSecOps automation and SRE-grade tooling.",
+    "description": "We use DevSecOps automation and SRE tools to help you run secure cloud infrastructure and monitor how it behaves.",
     "highlights": [
-      "IaC pipelines across AWS, Azure, GCP",
+      "Infrastructure as code for AWS, Azure, and GCP",
       "Kubernetes hardening & platform engineering",
-      "Cost, performance, and policy guardrails"
+      "Controls for cost, performance, and policy"
     ]
   },
   {
-    "title": "AI Gateways & LLM Inference",
+    "title": "AI gateways and LLM inference",
     "slug": "ai-gateways",
     "icon": "ai",
-    "description": "Deploy sovereign AI gateways, multi-model routing, and affordable large-language-model inference.",
+    "description": "We deploy AI gateways that give you control over where your data goes. We route requests across models to help keep inference costs down.",
     "highlights": [
       "Tenant-aware AI gateway design",
-      "Hybrid inference across GPU & CPU farms",
+      "Hybrid inference across GPU and CPU clusters",
       "Model evaluation and deployment guidance"
     ]
   }

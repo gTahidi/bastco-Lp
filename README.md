@@ -160,9 +160,6 @@ Cal.com. No booking credentials belong in this codebase.
   publication metadata, preserved authorship, and readable long-form content.
 - `src/components/ProductShowcase.astro`: interactive sample workbench. The homepage
   opens the task; the product page opens its finding. All views work without JavaScript.
-- `src/components/PricingPreview.astro`: explicitly proposed Community/Pro/Team
-  pricing, with monthly/annual totals and enterprise contact only. This is not a
-  checkout, license activation flow, or finalized product offer.
 - `src/assets/images/`: decorative artwork from the supplied concept, with source
   notes and responsive image processing.
 - `src/data/services.json`, `src/data/opensource.json`: service/tool summaries.
@@ -176,9 +173,9 @@ capabilities overview, not a list of unverified case studies.
 
 Kifaru’s interactive graphic is explicitly a workflow illustration, not a screenshot
 or a live assessment. Replace it only with reviewed, sanitized product images.
-The pricing preview does not promise plan-specific features, an SLA, or availability.
-Confirm license terms, fulfilment, support commitments, and artwork publishing rights
-before turning this direction into a live commercial offer. No provider-cost
+Keep Kifaru plans and prices off the public site until Bastco approves the license
+terms, fulfilment, and support commitments. Confirm artwork publishing rights before
+release. No provider-cost
 calculator or fixed per-assessment estimate is published without sourced rates and
 validated usage assumptions. Preserve human
 authorship on research. Do not invent client logos, metrics, addresses, service

@@ -106,23 +106,6 @@ summary {
 .section-rule {
   border-top: 1px solid var(--line);
 }
-.eyebrow {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--cyan);
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-.eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--cyan);
-  display: inline-block;
-}
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -437,19 +420,6 @@ summary {
 .service-card:hover {
   border-color: #50757c;
 }
-.card-number {
-  font:
-    400 0.7rem ui-monospace,
-    monospace;
-  color: var(--cyan);
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-}
-.card-number svg {
-  width: 25px;
-  height: 25px;
-}
 .service-card h3 {
   font-size: 1.25rem;
   letter-spacing: -0.025em;
@@ -605,14 +575,6 @@ summary {
   flex-direction: column;
   align-items: start;
   gap: 1rem;
-}
-.research-card .tag {
-  font:
-    400 0.65rem ui-monospace,
-    monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
 }
 .research-card h3 {
   margin: 0;

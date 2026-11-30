@@ -2,56 +2,41 @@
 import Layout from '../layouts/Layout.astro';
 import HeroSection from '../components/HeroSection.astro';
 import BookingPanel from '../components/BookingPanel.astro';
-import PricingPreview from '../components/PricingPreview.astro';
 ---
 
 <Layout
   visual
-  title="Kifaru by Bastco | Your AI red teammate"
-  description="Inspect a sample Kifaru finding, see the evidence behind it, and learn how local execution, model access, and proposed licensing work."
+  title="Kifaru demo and setup | Bastco"
+  description="Review a sample Kifaru finding and its evidence. See how model access and local tool permissions work."
 >
   <HeroSection productPage />
   <div class="site-container">
     <nav class="product-subnav" aria-label="On this page">
       <a href="#models">Model access</a>
       <a href="#boundaries">Operating limits</a>
-      <a href="#pricing">Proposed pricing</a>
       <a href="#demo">Talk to Bastco</a>
     </nav>
   </div>
 
-  <section id="models" class="section site-container cost-story" aria-labelledby="models-heading">
+  <section id="models" class="section site-container model-access" aria-labelledby="models-heading">
     <div>
-      <p class="eyebrow">Model access</p>
-      <h2 id="models-heading">Bring your model</h2>
+      <h2 id="models-heading">Model access</h2>
       <p>
-        Connect a supported model provider. Kifaru runs tools on your machine,
-        but model requests can send assessment context to the provider. Check
-        your provider’s data settings before sharing evidence.
+        Kifaru runs tools on your machine. Use your own account with a supported
+        model provider or run a model on your own hardware.
       </p>
     </div>
-    <div class="cost-ledger">
-      <div>
-        <div>
-          <h3>Kifaru license</h3>
-          <p>The proposed plans cover the workbench. They don’t include model usage.</p>
-        </div>
-      </div>
-      <div>
-        <div>
-          <h3>Model costs</h3>
-          <p>Your provider bills for inference. If you run a local model, you supply the compute.</p>
-        </div>
-      </div>
-      <p class="small-note">Usage budgets track reported consumption. They don’t cap provider charges.</p>
+    <div class="provider-note">
+      <h3>Data shared with model providers</h3>
+      <p>Model requests can include assessment data. Check your provider’s data settings before sharing evidence.</p>
+      <p class="small-note">Usage budgets track reported usage. They don’t cap what your provider can charge.</p>
     </div>
   </section>
 
-  <section id="boundaries" class="site-container" aria-labelledby="limits-heading">
+  <section id="boundaries" class="site-container mb-12" aria-labelledby="limits-heading">
     <div class="boundary-panel">
       <div>
-        <p class="eyebrow">Before you run Kifaru</p>
-        <h2 id="limits-heading">Local execution is not a sandbox</h2>
+        <h2 id="limits-heading">Local tool permissions</h2>
       </div>
       <div>
         <p>
@@ -60,9 +45,9 @@ import PricingPreview from '../components/PricingPreview.astro';
           directory does not create a technical sandbox.
         </p>
         <details>
-          <summary>Operator checklist</summary>
+          <summary>Before an assessment</summary>
           <ul>
-            <li>Agree on scope and use a trusted workspace.</li>
+            <li>Agree on the scope and use a trusted workspace.</li>
             <li>Review requested actions. Signing in to the dashboard does not isolate execution.</li>
             <li>Check findings independently before reporting them.</li>
           </ul>
@@ -72,12 +57,10 @@ import PricingPreview from '../components/PricingPreview.astro';
     </div>
   </section>
 
-  <PricingPreview />
   <section id="demo" class="site-container contact-panel">
     <div>
-      <p class="eyebrow">Talk to Bastco</p>
-      <h2>Will Kifaru fit your team?</h2>
-      <p>Tell us how you review findings today. We can discuss model access, deployment, and licensing for your team.</p>
+      <h2>Talk to us about Kifaru</h2>
+      <p>Ask about model access or deployment.</p>
     </div>
     <BookingPanel />
   </section>

@@ -14,15 +14,15 @@ const pageDescription = service.description
 const highlights: string[] = service.highlights ?? []
 
 const capabilities = [
-  "Infrastructure-as-code with drift and policy guardrails",
+  "Infrastructure as code with drift detection and policy checks",
   "Kubernetes platform design and GitOps workflows",
-  "SRE automation across observability, incidents, and FinOps",
+  "Automation for monitoring, incident response, and cloud costs",
 ]
 
 const offerings = [
   {
-    title: "Foundation build",
-    points: ["Landing zones & IAM", "Network + cost guardrails"],
+    title: "Cloud setup",
+    points: ["Landing zones & IAM", "Network and cost controls"],
   },
   {
     title: "Modernization",
@@ -30,7 +30,7 @@ const offerings = [
   },
   {
     title: "Managed platform",
-    points: ["Release orchestration", "24/7 operations"],
+    points: ["Release management", "24/7 operations"],
   },
 ]
 ---
@@ -39,11 +39,10 @@ const offerings = [
   <section class="bs-section">
     <div class="bs-container grid gap-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] items-start">
       <div class="space-y-10 lg:space-y-12 lg:pr-16">
-        <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.4em] uppercase text-bs-secondary">Platform Engineering</span>
         <div class="space-y-6 max-w-2xl">
           <h1 class="bs-h1 text-balance">{ service.title }</h1>
           <p class="bs-body-text text-lg text-bs-foreground-dark leading-relaxed">
-            We automate provisioning, policy checks, and incident response so your teams ship fast without sacrificing control.
+            We automate how you provision cloud infrastructure, check policies, and respond to incidents.
           </p>
         </div>
         {highlights.length > 0 && (
@@ -83,9 +82,9 @@ const offerings = [
   <section class="bs-section">
     <div class="bs-container space-y-10">
       <div class="max-w-2xl space-y-3">
-        <h2 class="bs-h3 text-bs-foreground-light">Programs we run</h2>
+        <h2 class="bs-h3 text-bs-foreground-light">Setup, migration, and operations</h2>
         <p class="bs-body-text text-bs-foreground-dark leading-relaxed">
-          Choose the engagement that matches your platform’s maturity and the operating model you need from our team.
+          We can build a platform, migrate your applications, or help run the systems you have.
         </p>
       </div>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -36,12 +36,6 @@
   width: 100%;
   display: block;
 }
-.visual .capability-map-label {
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  color: #46634f;
-  margin: 0.3rem 0.6rem;
-}
 .visual .capability-map figcaption {
   padding: 0.5rem;
   font-size: 0.75rem;
@@ -101,7 +95,7 @@
   letter-spacing: -0.05em;
   margin: 1rem 0;
 }
-.visual .capability-product p:not(.eyebrow) {
+.visual .capability-product p {
   font-size: 0.9rem;
   color: #55536a;
   max-width: 30rem;
@@ -150,11 +144,6 @@
   background: #fcfbf8;
   box-shadow: 0 18px 30px #202c3412;
 }
-.visual .journal-sheet > span {
-  font-size: 0.6rem;
-  letter-spacing: 0.15em;
-  color: #675d53;
-}
 .visual .journal-sheet i {
   display: block;
   height: 5px;
@@ -186,19 +175,6 @@
   color: #a44730;
   margin-top: 1.2rem;
   box-shadow: 0 0 0 9px #f2e5dc;
-}
-.visual .journal-sheet p {
-  color: #675d53;
-  font-size: 0.65rem;
-  margin-bottom: 0;
-}
-.visual .journal-art-label {
-  position: absolute;
-  bottom: 1rem;
-  right: 1.3rem;
-  font-size: 0.55rem;
-  letter-spacing: 0.12em;
-  color: #615a71;
 }
 .visual .journal-index {
   padding-bottom: 4rem;
@@ -346,20 +322,6 @@
 .visual .journal-card-body .journal-card-author {
   font-size: 0.75rem;
 }
-.visual .journal-read {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--cyan);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding-top: 1.5rem;
-  margin-top: auto;
-  border-top: 1px solid var(--line);
-}
-.visual .journal-read > span {
-  font-size: 1.1rem;
-}
 .visual .journal-empty {
   padding-block: 3rem;
   color: var(--muted);
@@ -375,11 +337,6 @@
   justify-content: space-between;
   gap: 1rem;
   align-items: center;
-}
-.visual .journal-footer-note > p {
-  color: var(--muted);
-  font-size: 0.85rem;
-  margin: 0;
 }
 .visual .reading-header {
   padding-block: 3.5rem 2.5rem;

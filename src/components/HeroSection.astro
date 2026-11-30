@@ -10,23 +10,22 @@ const { productPage = false } = Astro.props;
 <section class="hero showcase-hero" aria-labelledby="showcase-title">
   <div class="site-container showcase-layout">
     <div class="intro">
-      <p class="eyebrow">{productPage ? 'A BASTCO PRODUCT' : 'The Kifaru workbench'}</p>
-      <h1 id="showcase-title">Kifaru, your<br /><em>AI red teammate.</em></h1>
+      <h1 id="showcase-title">Kifaru: <em>AI for red teams</em></h1>
       <p class="hero-description">
         {productPage
-          ? 'Work in the terminal or the local workbench. Open a finding to see the records behind it, then decide what your team can report.'
-          : 'Ask a question about an authorized assessment. Follow Kifaru’s work, inspect the evidence, and decide what belongs in the report.'}
+          ? 'Use Kifaru in the terminal or the local workbench. Review the evidence for each finding before you report it.'
+          : 'Kifaru helps you investigate questions during an authorized assessment. You can follow its work and check the evidence before you report a finding.'}
       </p>
       <div class="actions">
         {productPage ? (
           <>
             <a class="button button-primary" href="https://install.bastco.org">Installation guide <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#workflow">Inspect the finding <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#workflow">View the sample finding <span aria-hidden="true">↓</span></a>
           </>
         ) : (
           <>
             <a class="button button-primary" href="#kifaru">Try the demo <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="/kifaru">Explore Kifaru <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/kifaru">About Kifaru <span aria-hidden="true">→</span></a>
           </>
         )}
       </div>

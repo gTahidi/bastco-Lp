@@ -3,21 +3,17 @@ interface Props {
   repos: { title: string; description: string; url: string }[];
   title?: string;
 }
-const { repos, title = 'Built to be explored.' } = Astro.props;
+const { repos, title = 'Open-source projects' } = Astro.props;
 ---
 
 <section id="opensource" class="section site-container">
   <div class="section-heading">
-    <div><p class="eyebrow">Tools &amp; research</p><h2>{title}</h2></div><p>
-      Explore security tooling and the ideas behind our work. Read the source,
-      understand the approach.
-    </p>
+    <h2>{title}</h2>
   </div>
   <div class="research-grid">
     {
-      repos.map((repo, index) => (
+      repos.map((repo) => (
         <article class="research-card">
-          <span class="tag">0{index + 1} / Security tooling</span>
           <>
             <h3>{repo.title}</h3>
             <p>{repo.description}</p>
@@ -28,7 +24,7 @@ const { repos, title = 'Built to be explored.' } = Astro.props;
             target="_blank"
             rel="noopener noreferrer"
           >
-            Explore {repo.title} <span aria-hidden="true">↗</span>
+            View {repo.title} on GitHub <span aria-hidden="true">↗</span>
           </a>
         </article>
       ))

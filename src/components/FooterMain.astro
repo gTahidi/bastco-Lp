@@ -12,12 +12,11 @@ const { settings } = Astro.props;
       <div class="footer-brand">
         <Brand />
         <p class="footer-description">
-          Security-led engineering.<br />From understanding the threat to
-          building what comes next.
+          We investigate security threats and build fixes.
         </p>
       </div>
       <div class="footer-group">
-        <h2>Explore</h2>
+        <h2>Pages</h2>
         <nav aria-label="Footer navigation">
           {
             settings.nav
@@ -48,7 +47,6 @@ const { settings } = Astro.props;
     </div>
     <div class="footer-bottom">
       <p>&copy; {new Date().getFullYear()} Bastco. All rights reserved.</p>
-      <p>Built with intent. Engineered for trust.</p>
     </div>
   </div>
 </footer>

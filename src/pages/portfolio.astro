@@ -6,46 +6,42 @@ import ContactSection from '../components/ContactSection.astro';
 const stages = [
   {
     number: '01',
-    title: 'Understand',
-    text: 'Agree on the system, the question, and the authorized scope.',
+    title: 'Agree on the scope',
+    text: 'Decide which systems are in scope and what you need to find out.',
   },
   {
     number: '02',
     title: 'Investigate',
-    text: 'Connect observations to evidence and identify the engineering work.',
+    text: 'Check the evidence and decide what needs to change.',
   },
   {
     number: '03',
-    title: 'Build & validate',
-    text: 'Review the changes and check the result against the agreed objectives.',
+    title: 'Test the changes',
+    text: 'Review the changes and check whether they meet the objectives.',
   },
 ];
 ---
 
 <Layout
   visual
-  title="Engineering capabilities — Bastco"
-  description="Security, infrastructure, software, and AI gateways. Explore the work Bastco can scope with your team."
+  title="Engineering services | Bastco"
+  description="See how Bastco works with teams on security consulting, infrastructure, software, and AI gateways."
 >
   <section class="site-container collection-hero capabilities-hero">
     <div>
-      <p class="eyebrow">Bastco / Capabilities</p><h1>
-        Find the gap.<br /><em>Build the bridge.</em>
-      </h1><p class="collection-intro">
-        Security insight is only the start. Connect the investigation to the
-        engineering that moves you forward.
+      <h1>Engineering services</h1><p class="collection-intro">
+        We investigate security issues and work with your team to make and
+        test the changes.
       </p><div class="actions">
         <a class="button button-primary" href="#contact"
-          >Discuss your scope <span aria-hidden="true">↗</span></a
+          >Talk about your project <span aria-hidden="true">↗</span></a
         ><a class="text-link" href="#services"
-          >Explore the disciplines <span aria-hidden="true">↓</span></a>
+          >Service list <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <figure
       class="capability-map"
-      aria-label="Security research connects infrastructure, software, and AI, with evidence at the center"
     >
-      <div class="capability-map-label">CONNECTED BY SECURITY</div>
       <svg viewBox="0 0 480 340" fill="none" aria-hidden="true"
         ><circle
           cx="240"
@@ -102,23 +98,13 @@ const stages = [
           ></g
         ></svg
       >
-      <figcaption>Different disciplines. One connected approach.</figcaption>
+      <figcaption>Security research informs our work in infrastructure, software, and AI.</figcaption>
     </figure>
   </section>
-  <ServicesSection
-    services={services}
-    title="Four disciplines. One security-first mindset."
-  />
+  <ServicesSection services={services} title="Services" />
   <section class="section site-container engagement-section">
     <div class="section-heading">
-      <div>
-        <p class="eyebrow">From question to outcome</p><h2>
-          Less handoff.<br />More follow-through.
-        </h2>
-      </div><p>
-        Every engagement starts with an agreed scope—not a one-size-fits-all
-        package.
-      </p>
+      <h2>How we work with your team</h2>
     </div><div class="engagement-grid">
       {
         stages.map((stage) => (
@@ -131,20 +117,14 @@ const stages = [
           </article>
         ))
       }
-    </div><p class="capabilities-note">
-      These are service capabilities, not published client case studies or
-      independently verified performance results.
-    </p>
+    </div>
   </section>
   <section class="site-container capability-product">
     <div>
-      <p class="eyebrow">A Bastco product</p><h2>
-        Your model.<br />Meet your workbench.
-      </h2><p>
-        Kifaru connects local assessment work to structured findings and
-        evidence. Explore the workflow—and its operating boundaries.
+      <h2>Kifaru: a local security workbench</h2><p>
+        Kifaru helps you organize findings and evidence from a local assessment.
       </p><a class="button button-primary" href="/kifaru"
-        >Explore Kifaru <span aria-hidden="true">↗</span></a>
+        >About Kifaru <span aria-hidden="true">↗</span></a>
     </div><div class="capability-product-path" aria-label="Kifaru workflow">
       <span>Scope <i aria-hidden="true">↘</i></span><span
         >Investigate <i aria-hidden="true">↘</i></span

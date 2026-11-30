@@ -29,9 +29,6 @@ body.visual {
 .visual .brand-symbol {
   filter: brightness(0.25);
 }
-.visual .eyebrow::before {
-  border-radius: 50%;
-}
 .visual .button {
   border-radius: 999px;
   border-color: #c7cbc5;
@@ -150,9 +147,6 @@ body.visual {
 }
 .visual .service-card h3 {
   margin-top: 0.25rem;
-}
-.visual .card-number > span:last-child {
-  font-size: 1.7rem;
 }
 .visual .product-feature {
   border: 0;
@@ -306,14 +300,14 @@ body.visual {
 }
 .visual .experience-copy h2,
 .visual .model-story h2,
-.visual .cost-story h2 {
+.visual .model-access h2 {
   font-size: clamp(2.4rem, 4.2vw, 3.8rem);
   line-height: 1.08;
   letter-spacing: -0.055em;
   margin-block: 1.2rem;
 }
-.visual .experience-copy > p:not(.eyebrow),
-.visual .cost-story > div > p:not(.eyebrow) {
+.visual .experience-copy > p,
+.visual .model-access > :first-child > p {
   color: var(--muted);
   font-size: 0.95rem;
   max-width: 28rem;
@@ -360,7 +354,7 @@ body.visual {
   padding: 3rem;
   max-width: 31rem;
 }
-.visual .model-story-copy > p:not(.eyebrow) {
+.visual .model-story-copy > p {
   color: #39484f;
   font-size: 0.9rem;
   max-width: 22rem;
@@ -368,167 +362,29 @@ body.visual {
 .visual .model-story .hero-pills {
   margin-top: 1.5rem;
 }
-.visual .cost-story {
+.visual .model-access {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4rem;
   align-items: center;
 }
-.visual .cost-ledger {
+.visual .provider-note {
   border-radius: 28px;
   background: #eeeafa;
   padding: 2rem;
 }
-.visual .cost-ledger > div {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  padding-block: 1.2rem;
-}
-.visual .cost-ledger > div + div {
-  border-top: 1px solid #ccc4de;
-}
-.visual .ledger-icon {
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  width: 54px;
-  height: 54px;
-  flex-shrink: 0;
-  font-size: 1.7rem;
-  background: #ffffffba;
-}
-.visual .cost-ledger h3 {
+.visual .provider-note h3 {
   font-size: 1rem;
   margin: 0 0 0.4rem;
 }
-.visual .cost-ledger p {
+.visual .provider-note p {
   font-size: 0.8rem;
   color: #505465;
   margin: 0;
 }
-.visual .cost-ledger .small-note {
+.visual .provider-note .small-note {
   font-size: 0.72rem;
   margin-top: 1rem;
-}
-.visual .billing-toggle {
-  width: fit-content;
-  display: flex;
-  flex-wrap: wrap;
-  background: #eeede8;
-  border-radius: 99px;
-  padding: 0.35rem;
-  gap: 0.25rem;
-  margin-bottom: 1.5rem;
-}
-.visual .billing-toggle button {
-  border: 0;
-  background: transparent;
-  color: #4c575d;
-  border-radius: 99px;
-  padding: 0.8rem 1.1rem;
-  font-size: 0.8rem;
-}
-.visual .billing-toggle button[aria-pressed='true'] {
-  background: #fff;
-  color: #202c34;
-  box-shadow: 0 2px 8px #202c3410;
-}
-.visual .billing-toggle span {
-  color: #93412f;
-  margin-left: 0.3rem;
-}
-.visual .pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-.visual .pricing-card {
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  padding: 2rem;
-  background: #fff;
-}
-.visual .pricing-featured {
-  background: #e4ede8;
-  border-color: #c6d7cc;
-}
-.visual .pricing-card .eyebrow {
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-}
-.visual .pricing-card h3 {
-  font-size: 1.8rem;
-  letter-spacing: -0.04em;
-  margin: 1rem 0 0.6rem;
-}
-.visual .pricing-card > p:not(.eyebrow) {
-  font-size: 0.8rem;
-  color: var(--muted);
-  min-height: 3rem;
-}
-.visual .plan-price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-}
-.visual .plan-price strong {
-  font-size: 3.4rem;
-  font-weight: 600;
-  letter-spacing: -0.06em;
-  line-height: 1.2;
-}
-.visual .plan-price > span {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.visual .pricing-card .plan-note {
-  font-size: 0.72rem;
-  margin-block: 1rem 1.5rem;
-}
-.visual .pricing-card .button {
-  width: 100%;
-}
-.visual .enterprise-banner {
-  margin-top: 1rem;
-  padding: 2rem;
-  border-radius: 28px;
-  background: #202c34;
-  color: #f1f5f5;
-  display: flex;
-  gap: 2rem;
-  align-items: center;
-  justify-content: space-between;
-}
-.visual .enterprise-banner .eyebrow {
-  color: #efb39e;
-}
-.visual .enterprise-banner .eyebrow::before {
-  background: #efb39e;
-}
-.visual .enterprise-banner h3 {
-  font-size: 1.5rem;
-  letter-spacing: -0.035em;
-  margin: 0.5rem 0;
-}
-.visual .enterprise-banner p:not(.eyebrow) {
-  font-size: 0.8rem;
-  color: #c4cdd1;
-  max-width: 42rem;
-  margin: 0;
-}
-.visual .enterprise-banner .button {
-  flex-shrink: 0;
-  background: #f0bdab;
-  color: #202c34;
-}
-.visual .pricing-disclaimer {
-  font-size: 0.72rem;
-  color: var(--muted);
-  max-width: 50rem;
-  margin: 1rem 0 0;
 }
 .visual .boundary-panel {
   border-radius: 28px;
@@ -539,7 +395,6 @@ body.visual {
 .visual .boundary-panel li {
   color: #535047;
 }
-.visual .boundary-panel .eyebrow,
 .visual .boundary-panel .text-link {
   color: #765122;
 }
@@ -587,10 +442,7 @@ body.visual {
     padding: 2rem;
     gap: 2rem;
   }
-  .visual .pricing-card {
-    padding: 1.4rem;
-  }
-  .visual .cost-story {
+  .visual .model-access {
     gap: 2rem;
   }
 }
@@ -634,7 +486,7 @@ body.visual {
     padding: 0.5rem;
   }
   .visual .experience-grid,
-  .visual .cost-story {
+  .visual .model-access {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
@@ -673,29 +525,8 @@ body.visual {
   .visual .model-story-copy {
     padding: 2rem 1.5rem;
   }
-  .visual .cost-ledger {
+  .visual .provider-note {
     padding: 1.5rem;
-  }
-  .visual .pricing-grid {
-    grid-template-columns: 1fr;
-  }
-  .visual .pricing-card {
-    padding: 1.75rem;
-  }
-  .visual .pricing-card > p:not(.eyebrow) {
-    min-height: 0;
-  }
-  .visual .enterprise-banner {
-    flex-direction: column;
-    align-items: start;
-    padding: 1.75rem;
-  }
-  .visual .billing-toggle button {
-    padding: 0.7rem 0.8rem;
-    font-size: 0.75rem;
-  }
-  .visual .billing-toggle span {
-    font-size: 0.65rem;
   }
   .visual .process-step {
     padding: 1rem;

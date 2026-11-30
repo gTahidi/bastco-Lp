@@ -109,6 +109,18 @@ test('published pages have no automatic calendar embed, client islands, or templ
     );
   }
   const kifaru = await read('dist/kifaru/index.html');
-  assert.match(kifaru, /A BASTCO PRODUCT/);
+  assert.match(kifaru, /View the sample finding/);
   assert.match(kifaru, /does not create a technical sandbox/);
+});
+
+test('published pages omit redundant labels above headings', async () => {
+  for (const file of await htmlFiles('dist')) {
+    const html = await read(file);
+    assert.doesNotMatch(html, /class="[^"]*\beyebrow\b[^"]*"/, file);
+    assert.doesNotMatch(
+      html,
+      />\s*(?:The Kifaru workbench|Bastco services|The Bastco approach|A BASTCO PRODUCT)\s*</i,
+      file,
+    );
+  }
 });
